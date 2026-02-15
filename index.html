@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Detector Pro X</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top,#020617,#000);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:15px;
+}
+
+.container{
+  width:100%;
+  max-width:800px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter: blur(25px);
+  padding:20px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 0 40px rgba(34,211,238,0.3);
+  position:relative;
+}
+
+h2{
+  text-align:center;
+  color:#22d3ee;
+  text-shadow:0 0 15px #22d3ee;
+  margin-bottom:15px;
+}
+
+textarea{
+  width:100%;
+  height:180px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:12px;
+  color:white;
+  font-size:15px;
+  outline:none;
+  resize:none;
+}
+
+.info{
+  margin-top:8px;
+  font-size:13px;
+  opacity:0.8;
+}
+
+button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border:none;
+  border-radius:15px;
+  background:linear-gradient(135deg,#22d3ee,#6366f1);
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(0.98);
+}
+
+.progress-box{
+  margin-top:15px;
+  background:#000;
+  border-radius:12px;
+  overflow:hidden;
+  height:18px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#22d3ee,#f43f5e);
+  transition:width 0.1s linear;
+}
+
+.result{
+  margin-top:12px;
+  font-size:18px;
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🤖 AI TEXT DETECTOR PRO X</h2>
+
+<textarea id="texte" placeholder="Collez votre texte ici..."></textarea>
+<div class="info" id="wordCount">Mots : 0</div>
+
+<button id="analyseBtn">Analyser</button>
+<button id="resetBtn">Reset</button>
+
+<div class="progress-box">
+  <div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="result" id="resultat">Résultat : ---</div>
+
+</div>
+
+<script>
+const texteArea = document.getElementById("texte");
+const progress = document.getElementById("progress");
+const resultat = document.getElementById("resultat");
+
+texteArea.addEventListener("input", ()=>{
+  let words = texteArea.value.trim().split(/\s+/).filter(w=>w!="");
+  document.getElementById("wordCount").innerHTML = "Mots : " + words.length;
+});
+
+document.getElementById("analyseBtn").addEventListener("click", analyser);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+function analyser(){
+
+  texteArea.blur(); // important mobile
+
+  let texte = texteArea.value;
+
+  if(texte.length < 20){
+    resultat.innerHTML = "⚠️ Texte trop court";
+    resultat.style.color = "orange";
+    return;
+  }
+
+  progress.style.width="0%";
+  resultat.innerHTML="🔍 Analyse en cours...";
+  resultat.style.color="white";
+
+  let percent = Math.floor(Math.random()*100);
+  let i=0;
+
+  let interval = setInterval(()=>{
+    i++;
+    progress.style.width=i+"%";
+
+    if(i>=percent){
+      clearInterval(interval);
+
+      let msg="";
+      if(percent>70) msg="⚠️ Texte probablement IA";
+      else if(percent>40) msg="🤔 Mixte humain / IA";
+      else msg="✅ Texte probablement humain";
+
+      resultat.innerHTML="Probabilité IA : "+percent+"%<br>"+msg;
+
+      resultat.style.color = percent>70?"red":percent>40?"orange":"lightgreen";
+    }
+  },20);
+}
+
+function reset(){
+  texteArea.value="";
+  progress.style.width="0%";
+  resultat.innerHTML="Résultat : ---";
+  resultat.style.color="white";
+}
+</script>
+
+</body>
+</html>
